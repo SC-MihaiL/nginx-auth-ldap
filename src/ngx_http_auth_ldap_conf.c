@@ -502,10 +502,13 @@ ngx_http_auth_ldap_parse_flag(ngx_conf_t *cf, ngx_flag_t *flag)
 static char *
 ngx_http_auth_ldap_parse_keepalive(ngx_conf_t *cf, ngx_http_auth_ldap_server_t *server)
 {
-    ngx_str_t *value, s;
+    ngx_str_t *value;
+#if (NGX_HAVE_KEEPALIVE_TUNABLE)
+    ngx_str_t s;
     u_char *p, *end;
     ngx_int_t n[3];
     ngx_uint_t i;
+#endif
 
     value = cf->args->elts;
 

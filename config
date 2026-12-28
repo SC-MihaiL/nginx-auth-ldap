@@ -8,7 +8,7 @@ ngx_feature_name=
 ngx_feature_run=no
 ngx_feature_incs="#include <ldap.h>"
 ngx_feature_path=
-ngx_feature_libs="-lldap -llber"
+ngx_feature_libs="${NGX_LDAP_LIBS:--lldap -llber}"
 ngx_feature_test="LDAP *ld; ldap_initialize(&ld, \"ldap://localhost\");"
 . auto/feature
 
